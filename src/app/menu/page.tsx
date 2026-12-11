@@ -26,20 +26,31 @@ export default function MenuPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-semibold uppercase tracking-widest text-gold-500">
-        Our Menu
-      </p>
-      <h1 className="section-title mt-1">Eat, Sip & Play</h1>
-      <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-        Sheesha lounge items are strictly 18+. Play-area items are bookable
-        hourly — reserve your slot after adding to cart or via the Reserve page.
-      </p>
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div className="text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold-500">
+          Our Menu
+        </p>
+        <h1 className="mt-3 font-display text-5xl font-bold leading-tight text-zinc-50 md:text-6xl">
+          Eat, Sip & <span className="gold-text">Play</span>
+        </h1>
+        <div className="mt-5 flex items-center justify-center gap-3">
+          <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold-500/70" />
+          <span className="h-2 w-2 rotate-45 bg-gold-500" />
+          <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold-500/70" />
+        </div>
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-zinc-400">
+          Sheesha lounge items are strictly 18+. Play-area items are bookable
+          hourly — reserve your slot after adding to cart or via the Reserve
+          page.
+        </p>
+      </div>
 
-      <div className="mt-8">
+      <div className="mt-10">
         {loading ? (
-          <div className="grid place-items-center py-24">
+          <div className="grid place-items-center gap-3 py-24">
             <Loader2 className="h-8 w-8 animate-spin text-gold-500" />
+            <p className="text-sm text-zinc-500">Loading menu…</p>
           </div>
         ) : (
           <MenuTabs items={items} categories={categories} onAdd={handleAdd} />

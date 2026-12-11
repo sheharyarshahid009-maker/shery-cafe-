@@ -43,6 +43,9 @@ body {
   .gold-text {
     @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
   }
+  .auto-grid {
+    @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3;
+  }
 }
 
 /* thin scrollbars */

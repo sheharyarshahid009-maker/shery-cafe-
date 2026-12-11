@@ -30,19 +30,20 @@ export default function MenuCard({
 }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -6 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: (index % 4) * 0.06 }}
-      className="glass group overflow-hidden transition-shadow hover:shadow-card"
+      className="glass group overflow-hidden transition-all duration-300 hover:border-gold-500/40 hover:shadow-glow"
     >
-      <div className="relative h-44 w-full overflow-hidden">
+      <div className="relative h-52 w-full overflow-hidden">
         {item.imageUrl ? (
           <Image
             src={item.imageUrl}
             alt={item.title}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         ) : (
@@ -50,13 +51,14 @@ export default function MenuCard({
             No image
           </div>
         )}
-        <div className="absolute left-2 top-2 flex flex-wrap gap-1.5">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {item.tags.map((t) => (
             <span
               key={t}
-              className="flex items-center gap-1 rounded-full bg-ink-950/80 px-2.5 py-1 text-[11px] font-semibold text-gold-400 backdrop-blur"
+              className="flex items-center gap-1 rounded-full bg-gradient-to-r from-gold-600 to-gold-400 px-2.5 py-1 text-[11px] font-bold text-ink-950 shadow-glow-sm"
             >
-              <Star className="h-3 w-3" /> {t}
+              <Star className="h-3 w-3 fill-ink-950" /> {t}
             </span>
           ))}
           {item.isAgeRestricted && (
@@ -67,12 +69,17 @@ export default function MenuCard({
         </div>
       </div>
 
-      <div className="p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold text-zinc-50">{item.title}</h3>
+      <div className="p-5">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-gold-500">
+          {item.category.name}
+        </p>
+        <div className="mt-1 flex items-start justify-between gap-2">
+          <h3 className="font-display text-lg font-bold leading-snug text-zinc-50">
+            {item.title}
+          </h3>
           {item.spiceLevel ? (
             <span
-              className="flex shrink-0 items-center gap-0.5 pt-0.5"
+              className="flex shrink-0 items-center gap-0.5 pt-1"
               title={`Spice level ${item.spiceLevel}/3`}
             >
               {Array.from({ length: 3 }).map((_, i) => (
@@ -88,14 +95,16 @@ export default function MenuCard({
             </span>
           ) : null}
         </div>
-        <p className="mt-1 line-clamp-2 text-sm text-zinc-400">{item.description}</p>
-        <div className="mt-3 flex items-center justify-between">
-          <span className="text-lg font-bold text-gold-400">
+        <p className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-relaxed text-zinc-400">
+          {item.description}
+        </p>
+        <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-4">
+          <span className="gold-text font-display text-xl font-bold">
             {formatPKR(item.priceCents)}
           </span>
           <button
             onClick={() => onAdd(item)}
-            className="flex items-center gap-1.5 rounded-lg bg-gold-500/15 px-3.5 py-2 text-sm font-semibold text-gold-400 transition hover:bg-gold-500 hover:text-ink-950"
+            className="btn-gold px-4 py-2 text-sm"
           >
             <Plus className="h-4 w-4" /> Add
           </button>
