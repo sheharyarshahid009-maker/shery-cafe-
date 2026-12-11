@@ -7,7 +7,7 @@ import {
   Coffee, Gamepad2, MapPin, Phone, Quote, ShoppingBag, Star,
   CalendarCheck, Facebook, Instagram, Twitter, Award, Clock,
   PartyPopper, Camera, QrCode, Gift, PackageSearch, RotateCw, Music,
-  Wallet, Users, Cake,
+  Wallet, Users, Cake, ArrowRight,
 } from "lucide-react";
 import Hero from "@/components/Hero";
 import HappyHourBanner from "@/components/HappyHourBanner";
@@ -74,6 +74,10 @@ export default function HomePage() {
       setFeatured(items.filter((i) => i.tags.includes("Bestseller") || i.tags.includes("Chef Special")).slice(0, 4));
     }).catch(() => {});
   }, []);
+
+  const party = TEASERS[0];
+  const PartyIcon = ICONS[party.icon];
+
   return (
     <div>
       <Hero />
@@ -90,12 +94,12 @@ export default function HomePage() {
         </div>
         <div className="auto-grid">
           {featured.map((item, i) => (
-            <motion.div key={item.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }} className="glass overflow-hidden">
-              {item.imageUrl && (<div className="relative h-40"><Image src={item.imageUrl} alt={item.title} fill className="object-cover" sizes="25vw" /></div>)}
+            <motion.div key={item.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }} className="glass group overflow-hidden transition-all duration-300 hover:border-gold-500/40 hover:shadow-glow">
+              {item.imageUrl && (<div className="relative h-44 overflow-hidden"><Image src={item.imageUrl} alt={item.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" sizes="25vw" /></div>)}
               <div className="p-4">
-                <p className="font-semibold text-zinc-50">{item.title}</p>
+                <p className="font-display font-bold text-zinc-50">{item.title}</p>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="font-bold text-gold-400">{formatPKR(item.priceCents)}</span>
+                  <span className="gold-text font-display text-lg font-bold">{formatPKR(item.priceCents)}</span>
                   <Link href="/menu" className="text-sm font-semibold text-gold-400 hover:underline">Order</Link>
                 </div>
               </div>
@@ -125,31 +129,70 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      {TEASERS.map((t) => {
-        const Icon = ICONS[t.icon];
-        return (
-          <section key={t.href} className="mx-auto max-w-7xl px-4 sm:px-6">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className={`relative overflow-hidden rounded-3xl border p-8 sm:p-10 ${t.gold ? "border-gold-500/30 bg-gradient-to-r from-gold-500/15 via-gold-500/5 to-transparent" : "border-white/10 bg-ink-900/60"}`}>
-              <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-500"><Icon className="h-4 w-4" /> {t.kicker}</p>
-                  <h2 className="section-title mt-2">{t.title}</h2>
-                  <p className="mt-3 max-w-xl text-sm text-zinc-400">{t.desc}</p>
-                </div>
-                <Link href={t.href} className="btn-gold shrink-0"><Icon className="h-5 w-5" /> {t.btn}</Link>
-              </div>
-            </motion.div>
-          </section>
-        );
-      })}
+
+      {/* Big party banner */}
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="relative overflow-hidden rounded-3xl border border-gold-500/30 bg-gradient-to-r from-gold-500/15 via-gold-500/5 to-transparent p-8 sm:p-10">
+          <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-500"><PartyIcon className="h-4 w-4" /> {party.kicker}</p>
+              <h2 className="section-title mt-2">{party.title}</h2>
+              <p className="mt-3 max-w-xl text-sm text-zinc-400">{party.desc}</p>
+            </div>
+            <Link href={party.href} className="btn-gold shrink-0"><PartyIcon className="h-5 w-5" /> {party.btn}</Link>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Feature cards grid */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <div className="text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold-500">More at Shery Cafe</p>
+          <h2 className="mt-3 font-display text-4xl font-bold text-zinc-50 md:text-5xl">
+            Everything Under <span className="gold-text">One Roof</span>
+          </h2>
+          <div className="mt-5 flex items-center justify-center gap-3">
+            <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold-500/70" />
+            <span className="h-2 w-2 rotate-45 bg-gold-500" />
+            <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold-500/70" />
+          </div>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {TEASERS.slice(1).map((t, i) => {
+            const Icon = ICONS[t.icon];
+            return (
+              <motion.div
+                key={t.href}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -4 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: (i % 3) * 0.08 }}
+                className="glass group flex h-full flex-col p-6 transition-all duration-300 hover:border-gold-500/40 hover:shadow-glow"
+              >
+                <span className={`grid h-12 w-12 place-items-center rounded-2xl ${t.gold ? "bg-gradient-to-br from-gold-600 to-gold-400 text-ink-950 shadow-glow-sm" : "bg-gold-500/15 text-gold-400"}`}>
+                  <Icon className="h-6 w-6" />
+                </span>
+                <p className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-gold-500">{t.kicker}</p>
+                <h3 className="mt-1 font-display text-xl font-bold text-zinc-50">{t.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{t.desc}</p>
+                <Link href={t.href} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition-all hover:gap-3 hover:text-gold-500">
+                  {t.btn} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-gold-500">Reviews</p>
         <h2 className="section-title mt-1">What Our Guests Say</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {REVIEWS.map((r, i) => (
-            <motion.figure key={r.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }} className="glass p-6">
+            <motion.figure key={r.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }} className="glass p-6 transition-all duration-300 hover:border-gold-500/40">
               <Quote className="mb-3 h-6 w-6 text-gold-500" />
-              <blockquote className="text-sm text-zinc-300">{r.text}</blockquote>
+              <blockquote className="text-sm leading-relaxed text-zinc-300">{r.text}</blockquote>
               <figcaption className="mt-4 flex items-center justify-between">
                 <span className="text-sm font-semibold text-zinc-100">{r.name}</span>
                 <span className="flex gap-0.5">{Array.from({ length: 5 }).map((_, s) => (<Star key={s} className={`h-3.5 w-3.5 ${s < r.rating ? "fill-gold-400 text-gold-400" : "text-zinc-700"}`} />))}</span>
@@ -208,7 +251,7 @@ export default function HomePage() {
           <div><p className="label">Visit</p><p className="text-sm text-zinc-400">Defence Phase VI, Karachi<br />0339 6030012</p></div>
           <div>
             <p className="label">Quick links</p>
-            <div className="flex flex-col gap-1 text-sm">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
               {FOOT_LINKS.map((l) => {
                 const Icon = l.icon;
                 return (
